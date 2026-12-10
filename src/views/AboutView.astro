@@ -1,0 +1,36 @@
+---
+import { profile } from '../data/profile';
+import Base from '../layouts/Base.astro';
+import { getLang, t } from '../i18n/utils';
+
+const lang = getLang(Astro.url);
+const { education } = profile;
+---
+
+<Base title={t(lang, 'about.title')} description={t(lang, 'about.description')}>
+  <div class="container page">
+    <div class="page-head">
+      <h1>{t(lang, 'about.title')}</h1>
+      <p class="lead">{t(lang, 'about.lead')}</p>
+    </div>
+
+    <dl class="facts">
+      <dt>{t(lang, 'about.education')}</dt>
+      <dd>
+        {education.degree}<br />
+        <span class="muted">
+          {education.school[lang]} · <span class="nw">{t(lang, 'about.educationPeriod')}</span>
+        </span>
+      </dd>
+
+      <dt>{t(lang, 'about.languages')}</dt>
+      <dd>{t(lang, 'about.languagesValue')}</dd>
+    </dl>
+  </div>
+</Base>
+
+<style>
+  .facts {
+    margin-top: var(--space-6);
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+/*
+ * GitHub Pages serves only the root /404.html for every missing URL, in both
+ * languages, so this one page carries both. Each block declares its language.
+ */
+import Base from '../layouts/Base.astro';
+import { localizePath, t } from '../i18n/utils';
+---
+
+<Base
+  title={`${t('th', 'notFound.title')} / ${t('en', 'notFound.title')}`}
+  description={`${t('th', 'notFound.body')} ${t('en', 'notFound.body')}`}
+  alternatePath={false}
+  noindex
+>
+  <div class="container page">
+    <div class="page-head">
+      <h1>{t('th', 'notFound.title')}</h1>
+      <p>{t('th', 'notFound.body')}</p>
+      <p><a href={localizePath('/', 'th')}>{t('th', 'notFound.home')}</a></p>
+    </div>
+    <div class="page-head" lang="en">
+      <h2>{t('en', 'notFound.title')}</h2>
+      <p>{t('en', 'notFound.body')}</p>
+      <p><a href={localizePath('/', 'en')}>{t('en', 'notFound.home')}</a></p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page-head + .page-head {
+    padding-top: var(--space-6);
+  }
+
+  .page-head a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+</style>

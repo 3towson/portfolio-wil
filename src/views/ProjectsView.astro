@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { getLang, t } from '../i18n/utils';
+
+const lang = getLang(Astro.url);
+---
+
+<Base title={t(lang, 'projects.title')} description={t(lang, 'projects.description')}>
+  <div class="container page">
+    <div class="page-head">
+      <h1>{t(lang, 'projects.title')}</h1>
+      <p class="lead">{t(lang, 'projects.lead')}</p>
+    </div>
+  </div>
+</Base>
