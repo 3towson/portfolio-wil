@@ -1,0 +1,82 @@
+---
+import '@fontsource/ibm-plex-sans-thai/400.css';
+import '@fontsource/ibm-plex-sans-thai/600.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { defaultLang } from '../i18n/ui';
+import { getLang, langs, localizeUrl, stripLang, t } from '../i18n/utils';
+
+interface Props {
+  /** Page title without the site name. Omit on the home page. */
+  title?: string;
+  description: string;
+  /**
+   * Language-neutral path of this page (e.g. `/about/`), used for hreflang
+   * links and the language switch. `false` for pages that exist at one URL
+   * only (the 404 page): no alternates, and the switch goes to the home page.
+   */
+  alternatePath?: string | false;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const lang = getLang(Astro.url);
+const alternatePath = Astro.props.alternatePath ?? stripLang(Astro.url.pathname);
+
+const siteName = t(lang, 'site.name');
+const fullTitle = title ? `${title} · ${siteName}` : siteName;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogLocale = { th: 'th_TH', en: 'en_US' }[lang];
+
+const alternates =
+  alternatePath === false
+    ? []
+    : [
+        ...langs.map((l) => ({ hreflang: l, href: localizeUrl(alternatePath, l) })),
+        { hreflang: 'x-default', href: localizeUrl(alternatePath, defaultLang) },
+      ];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Before any stylesheet and first paint: apply a saved theme (no flash), mark JS as available. */}
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.setAttribute('data-js', '');
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t(lang, 'skip.toContent')}</a>
+    <Header switchPath={alternatePath === false ? '/' : alternatePath} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

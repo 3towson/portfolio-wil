@@ -1,0 +1,36 @@
+---
+import { languages } from '../i18n/ui';
+import { getLang, localizePath, stripLang, t } from '../i18n/utils';
+
+interface Props {
+  /** Language-neutral path to link to. Defaults to the current page. */
+  path?: string;
+}
+
+const lang = getLang(Astro.url);
+const other = lang === 'th' ? 'en' : 'th';
+const path = Astro.props.path ?? stripLang(Astro.url.pathname);
+const href = localizePath(path, other);
+---
+
+<a class="lang-switch" href={href} hreflang={other} lang={other}>
+  <span aria-hidden="true">{t(other, 'lang.short')}</span>
+  <span class="visually-hidden">{languages[other]}</span>
+</a>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--tap);
+    min-height: var(--tap);
+    padding-inline: var(--space-2);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+  }
+
+  .lang-switch:hover {
+    text-decoration: underline;
+  }
+</style>

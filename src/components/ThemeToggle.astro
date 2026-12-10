@@ -1,0 +1,86 @@
+---
+import { getLang, t } from '../i18n/utils';
+
+const lang = getLang(Astro.url);
+const isLight = t(lang, 'theme.isLight');
+const isDark = t(lang, 'theme.isDark');
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  data-label-light={isLight}
+  data-label-dark={isDark}
+  aria-label={isLight}
+  title={isLight}
+>
+  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+    <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+
+  type Theme = 'light' | 'dark';
+
+  function currentTheme(): Theme {
+    const set = root.dataset.theme;
+    if (set === 'light' || set === 'dark') return set;
+    return media.matches ? 'dark' : 'light';
+  }
+
+  function syncLabels() {
+    const theme = currentTheme();
+    for (const button of buttons) {
+      const label = (theme === 'dark' ? button.dataset.labelDark : button.dataset.labelLight) ?? '';
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Storage can be blocked (private mode, policies). The toggle still works for this page.
+      }
+      syncLabels();
+    });
+  }
+
+  // With no saved choice the page follows the OS; keep the label in step.
+  media.addEventListener('change', syncLabels);
+  syncLabels();
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    padding: 0;
+    border: 1px solid var(--color-control-border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--color-text);
+  }
+
+  /* The button needs JavaScript; without it, hide it but keep its space. */
+  :global(:root:not([data-js])) .theme-toggle {
+    visibility: hidden;
+  }
+</style>

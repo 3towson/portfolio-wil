@@ -1,0 +1,56 @@
+---
+import { profile } from '../data/profile';
+import { getLang, t } from '../i18n/utils';
+
+const lang = getLang(Astro.url);
+const year = new Date().getFullYear();
+const githubLabel = profile.github.url.replace(/^https:\/\//, '');
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <dl class="contact">
+      <dt>{t(lang, 'footer.email')}</dt>
+      <dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
+      <dt>GitHub</dt>
+      <dd><a href={profile.github.url}>{githubLabel}</a></dd>
+    </dl>
+    <p class="muted">© {year} {profile.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: var(--rule);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    padding-block: var(--space-5);
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-4);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+  }
+
+  .contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+
+  p {
+    font-size: var(--text-sm);
+  }
+</style>
