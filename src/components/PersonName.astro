@@ -1,0 +1,26 @@
+---
+/*
+ * The owner's name in the page language. Each word stays on one line, so a
+ * Thai name can only wrap at the space between given name and surname.
+ */
+import { profile } from '../data/profile';
+import type { Lang } from '../i18n/ui';
+import { getLang } from '../i18n/utils';
+
+interface Props {
+  /** Defaults to the page language. */
+  lang?: Lang;
+}
+
+const lang = Astro.props.lang ?? getLang(Astro.url);
+const words = profile.name[lang].split(' ');
+---
+
+{
+  words.map((word, i) => (
+    <>
+      {i > 0 && ' '}
+      <span class="nw">{word}</span>
+    </>
+  ))
+}

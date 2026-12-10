@@ -1,10 +1,9 @@
 ---
-import { profile } from '../data/profile';
+import Education from '../components/Education.astro';
 import Base from '../layouts/Base.astro';
 import { getLang, t } from '../i18n/utils';
 
 const lang = getLang(Astro.url);
-const { education } = profile;
 ---
 
 <Base title={t(lang, 'about.title')} description={t(lang, 'about.description')}>
@@ -16,12 +15,7 @@ const { education } = profile;
 
     <dl class="facts">
       <dt>{t(lang, 'about.education')}</dt>
-      <dd>
-        {education.degree}<br />
-        <span class="muted">
-          {education.school[lang]} · <span class="nw">{t(lang, 'about.educationPeriod')}</span>
-        </span>
-      </dd>
+      <dd><Education /></dd>
 
       <dt>{t(lang, 'about.languages')}</dt>
       <dd>{t(lang, 'about.languagesValue')}</dd>

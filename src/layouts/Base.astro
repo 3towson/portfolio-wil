@@ -5,6 +5,7 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 
 import Footer from '../components/Footer.astro';
+import { profile } from '../data/profile';
 import Header from '../components/Header.astro';
 import { defaultLang } from '../i18n/ui';
 import { asset, getLang, langs, localizeUrl, neutralPath, t } from '../i18n/utils';
@@ -26,7 +27,7 @@ const { title, description, noindex = false } = Astro.props;
 const lang = getLang(Astro.url);
 const alternatePath = Astro.props.alternatePath ?? neutralPath(Astro.url.pathname);
 
-const siteName = t(lang, 'site.name');
+const siteName = profile.name[lang];
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogLocale = { th: 'th_TH', en: 'en_US' }[lang];

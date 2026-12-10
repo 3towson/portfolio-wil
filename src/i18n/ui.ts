@@ -15,8 +15,6 @@ export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'th';
 
 const th = {
-  'site.name': 'Phanuwat Thammaruksa',
-
   'skip.toContent': 'ข้ามไปที่เนื้อหา',
   'nav.label': 'เมนูหลัก',
   'nav.projects': 'ผลงาน',
@@ -29,7 +27,7 @@ const th = {
   'footer.email': 'อีเมล',
 
   'home.description':
-    'Phanuwat Thammaruksa นักศึกษา MMIT มหาวิทยาลัยเชียงใหม่ งานด้านระบบธุรกิจ ERP ข้อมูล และการพัฒนาแอปพลิเคชัน',
+    'ภานุวัฒน์ ธรรมรักษา (Phanuwat Thammaruksa) นักศึกษา MMIT มหาวิทยาลัยเชียงใหม่ งานด้านระบบธุรกิจ ERP ข้อมูล และการพัฒนาแอปพลิเคชัน',
   'home.lead':
     'นักศึกษา MMIT มหาวิทยาลัยเชียงใหม่ สนใจงานที่เชื่อมความต้องการทางธุรกิจเข้ากับระบบที่ใช้งานได้จริง ทั้งการวิเคราะห์ระบบ ERP งานข้อมูล และการพัฒนาแอปพลิเคชัน',
   'home.facts.study': 'กำลังเรียน',
@@ -39,15 +37,19 @@ const th = {
   'home.facts.areasValue': 'business / system analysis, ERP, data, software development',
 
   'projects.title': 'ผลงาน',
-  'projects.description': 'รวมผลงานด้านระบบธุรกิจ ข้อมูล และแอปพลิเคชันของ Phanuwat Thammaruksa',
+  'projects.description': 'รวมผลงานด้านระบบธุรกิจ ข้อมูล และแอปพลิเคชันของภานุวัฒน์ ธรรมรักษา',
   'projects.lead': 'งานด้านระบบธุรกิจ ข้อมูล และแอปพลิเคชัน ทั้งโปรเจกต์ส่วนตัวและงานในรายวิชา',
 
   'about.title': 'เกี่ยวกับ',
-  'about.description': 'การศึกษา ทักษะ และภาษาของ Phanuwat Thammaruksa',
+  'about.description': 'การศึกษา ทักษะ และภาษาของภานุวัฒน์ ธรรมรักษา',
   'about.lead':
     'เรียนด้านการจัดการและเทคโนโลยีสารสนเทศ สนใจงานที่ต้องเข้าใจทั้งกระบวนการทางธุรกิจและระบบที่รองรับ',
   'about.education': 'การศึกษา',
-  'about.educationPeriod': '2024 – คาดว่าจบ 2028',
+
+  'education.period': '2024 – คาดว่าจบ 2028',
+  'education.gpax': 'GPAX',
+  'education.majorGpa': 'เกรดเฉลี่ยวิชาเอก',
+
   'about.languages': 'ภาษา',
   'about.languagesValue': 'ไทย (ภาษาแม่), อังกฤษ (ระดับกลาง)',
 
@@ -59,8 +61,6 @@ const th = {
 export type UIKey = keyof typeof th;
 
 const en: Record<UIKey, string> = {
-  'site.name': 'Phanuwat Thammaruksa',
-
   'skip.toContent': 'Skip to content',
   'nav.label': 'Main',
   'nav.projects': 'Projects',
@@ -91,7 +91,11 @@ const en: Record<UIKey, string> = {
   'about.lead':
     'I study management and information technology, and I like work that needs an understanding of both the business process and the system behind it.',
   'about.education': 'Education',
-  'about.educationPeriod': '2024 – expected 2028',
+
+  'education.period': '2024 – expected 2028',
+  'education.gpax': 'GPAX',
+  'education.majorGpa': 'Major GPA',
+
   'about.languages': 'Languages',
   'about.languagesValue': 'Thai (native), English (intermediate)',
 

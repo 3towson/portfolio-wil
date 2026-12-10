@@ -1,0 +1,23 @@
+---
+/* Degree, school, period and grades: the education entry on the home and about pages. */
+import { profile } from '../data/profile';
+import { getLang, t } from '../i18n/utils';
+
+const lang = getLang(Astro.url);
+const { education } = profile;
+---
+
+<span class="line">{education.degree}</span>
+<span class="line muted">
+  {education.school[lang]} · <span class="nw">{t(lang, 'education.period')}</span>
+</span>
+<span class="line">
+  <span class="nw">{t(lang, 'education.gpax')} {education.gpax}</span> ·
+  <span class="nw">{t(lang, 'education.majorGpa')} {education.majorGpa}</span>
+</span>
+
+<style>
+  .line {
+    display: block;
+  }
+</style>

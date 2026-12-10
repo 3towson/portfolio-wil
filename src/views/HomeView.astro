@@ -1,27 +1,28 @@
 ---
+import Education from '../components/Education.astro';
+import PersonName from '../components/PersonName.astro';
 import { profile } from '../data/profile';
 import Base from '../layouts/Base.astro';
 import { formatYearMonth, getLang, t } from '../i18n/utils';
 
 const lang = getLang(Astro.url);
-const { education, internship } = profile;
+const { internship } = profile;
 ---
 
 <Base description={t(lang, 'home.description')}>
   <div class="container page">
     <div class="page-head">
-      <h1>{profile.name}</h1>
+      <hgroup>
+        <h1><PersonName /></h1>
+        {/* The romanised name matches the resume, email and GitHub. */}
+        {lang === 'th' && <p class="muted" lang="en">{profile.name.en}</p>}
+      </hgroup>
       <p class="lead">{t(lang, 'home.lead')}</p>
     </div>
 
     <dl class="facts">
       <dt>{t(lang, 'home.facts.study')}</dt>
-      <dd>
-        {education.degree}<br />
-        <span class="muted">
-          {education.school[lang]} · <span class="nw">{t(lang, 'about.educationPeriod')}</span>
-        </span>
-      </dd>
+      <dd><Education /></dd>
 
       <dt>{t(lang, 'home.facts.lookingFor')}</dt>
       <dd>
@@ -36,6 +37,11 @@ const { education, internship } = profile;
 </Base>
 
 <style>
+  hgroup {
+    display: grid;
+    gap: var(--space-1);
+  }
+
   .facts {
     margin-top: var(--space-6);
   }

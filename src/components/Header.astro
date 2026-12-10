@@ -2,6 +2,7 @@
 import type { UIKey } from '../i18n/ui';
 import { getLang, localizePath, neutralPath, t } from '../i18n/utils';
 import LangSwitch from './LangSwitch.astro';
+import PersonName from './PersonName.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
@@ -28,7 +29,7 @@ function current(path: string): 'page' | 'true' | undefined {
 <header class="site-header">
   <div class="container bar">
     <a class="brand" href={localizePath('/', lang)} aria-current={current('/') === 'page' ? 'page' : undefined}>
-      {t(lang, 'site.name')}
+      <span><PersonName /></span>
     </a>
     <nav aria-label={t(lang, 'nav.label')}>
       <ul>
