@@ -6,6 +6,11 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: 'https://3towson.github.io',
 
+  // Repository `portfolio-wil` is a GitHub Pages project site, served under
+  // /portfolio-wil/. If the repository is renamed to `3towson.github.io`
+  // (served at the domain root), delete this line; nothing else changes.
+  base: '/portfolio-wil',
+
   // GitHub Pages serves `/about/` from `about/index.html` (build.format: 'directory').
   // Requiring the trailing slash keeps dev and production URLs identical.
   trailingSlash: 'always',

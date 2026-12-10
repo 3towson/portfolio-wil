@@ -1,6 +1,6 @@
 ---
 import type { UIKey } from '../i18n/ui';
-import { getLang, localizePath, stripLang, t } from '../i18n/utils';
+import { getLang, localizePath, neutralPath, t } from '../i18n/utils';
 import LangSwitch from './LangSwitch.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
@@ -10,7 +10,7 @@ interface Props {
 }
 
 const lang = getLang(Astro.url);
-const here = stripLang(Astro.url.pathname);
+const here = neutralPath(Astro.url.pathname);
 
 const links: { path: string; key: UIKey }[] = [
   { path: '/projects/', key: 'nav.projects' },

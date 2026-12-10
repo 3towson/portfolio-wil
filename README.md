@@ -1,7 +1,7 @@
-# 3towson.github.io
+# portfolio-wil
 
 Portfolio of Phanuwat Thammaruksa: business systems, data and application development.
-Live at <https://3towson.github.io> (Thai at `/`, English at `/en/`).
+Live at <https://3towson.github.io/portfolio-wil/> (Thai at `/portfolio-wil/`, English at `/portfolio-wil/en/`).
 
 Built with [Astro](https://docs.astro.build) 7, TypeScript (strict) and plain CSS.
 The plan and content rules live in `PORTFOLIO_PLAN.md` (kept outside the repo).
@@ -39,3 +39,8 @@ only the root `404.html`.
 
 Pushing to `main` runs `.github/workflows/deploy.yml` (the official `withastro/action` and
 `actions/deploy-pages`). In the repository, **Settings → Pages → Source** must be **GitHub Actions**.
+
+The repository is a GitHub Pages project site, so `astro.config.mjs` sets `base: '/portfolio-wil'`.
+Build internal links with `localizePath()` and files from `public/` with `asset()` (both in
+`src/i18n/utils.ts`) so they carry the base. To serve from the domain root instead, rename the
+repository to `3towson.github.io` and delete the `base` line.

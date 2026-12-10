@@ -1,6 +1,6 @@
 ---
 import { languages } from '../i18n/ui';
-import { getLang, localizePath, stripLang, t } from '../i18n/utils';
+import { getLang, localizePath, neutralPath, t } from '../i18n/utils';
 
 interface Props {
   /** Language-neutral path to link to. Defaults to the current page. */
@@ -9,7 +9,7 @@ interface Props {
 
 const lang = getLang(Astro.url);
 const other = lang === 'th' ? 'en' : 'th';
-const path = Astro.props.path ?? stripLang(Astro.url.pathname);
+const path = Astro.props.path ?? neutralPath(Astro.url.pathname);
 const href = localizePath(path, other);
 ---
 

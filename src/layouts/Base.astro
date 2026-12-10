@@ -7,7 +7,7 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { defaultLang } from '../i18n/ui';
-import { getLang, langs, localizeUrl, stripLang, t } from '../i18n/utils';
+import { asset, getLang, langs, localizeUrl, neutralPath, t } from '../i18n/utils';
 
 interface Props {
   /** Page title without the site name. Omit on the home page. */
@@ -24,7 +24,7 @@ interface Props {
 
 const { title, description, noindex = false } = Astro.props;
 const lang = getLang(Astro.url);
-const alternatePath = Astro.props.alternatePath ?? stripLang(Astro.url.pathname);
+const alternatePath = Astro.props.alternatePath ?? neutralPath(Astro.url.pathname);
 
 const siteName = t(lang, 'site.name');
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
@@ -62,7 +62,7 @@ const alternates =
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={fullTitle} />

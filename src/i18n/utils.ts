@@ -7,20 +7,40 @@ export function isLang(value: string | undefined): value is Lang {
   return value !== undefined && Object.hasOwn(languages, value);
 }
 
-/** The page language, read from the first path segment (`/en/...` → `en`). */
-export function getLang(url: URL): Lang {
-  const first = url.pathname.split('/')[1];
-  return isLang(first) && first !== defaultLang ? first : defaultLang;
-}
+/** The configured `base` without a trailing slash: `/portfolio-wil`, or `` at a domain root. */
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
-/** `/en/projects/` → `/projects/`. Paths without a language prefix are returned as is. */
-export function stripLang(pathname: string): string {
-  const [, first, ...rest] = pathname.split('/');
-  if (isLang(first) && first !== defaultLang) return `/${rest.join('/')}`;
+/** `/portfolio-wil/en/about/` → `/en/about/`. */
+function stripBase(pathname: string): string {
+  if (base && (pathname === base || pathname.startsWith(`${base}/`))) {
+    return pathname.slice(base.length) || '/';
+  }
   return pathname;
 }
 
-/** A language-neutral path (`/projects/`) as a root-relative URL in `lang`. */
+/** The page language, read from the first path segment after the base (`/en/...` → `en`). */
+export function getLang(url: URL): Lang {
+  const first = stripBase(url.pathname).split('/')[1];
+  return isLang(first) && first !== defaultLang ? first : defaultLang;
+}
+
+/**
+ * The page path without base and language, as `localizePath` expects it:
+ * `/portfolio-wil/en/projects/` → `/projects/`.
+ */
+export function neutralPath(pathname: string): string {
+  const path = stripBase(pathname);
+  const [, first, ...rest] = path.split('/');
+  if (isLang(first) && first !== defaultLang) return `/${rest.join('/')}`;
+  return path;
+}
+
+/** A file from `public/` with the base prepended: `favicon.svg` → `/portfolio-wil/favicon.svg`. */
+export function asset(path: string): string {
+  return `${base}/${path.replace(/^\/+/, '')}`;
+}
+
+/** A language-neutral path (`/projects/`) as a root-relative URL in `lang`, base included. */
 export function localizePath(path: string, lang: Lang): string {
   return getRelativeLocaleUrl(lang, path.replace(/^\/+/, ''));
 }
