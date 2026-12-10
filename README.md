@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+# 3towson.github.io
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Portfolio of Phanuwat Thammaruksa: business systems, data and application development.
+Live at <https://3towson.github.io> (Thai at `/`, English at `/en/`).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Built with [Astro](https://docs.astro.build) 7, TypeScript (strict) and plain CSS.
+The plan and content rules live in `PORTFOLIO_PLAN.md` (kept outside the repo).
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command           | What it does                                        |
+| :---------------- | :-------------------------------------------------- |
+| `npm install`     | Install dependencies (Node 22.12+; CI uses Node 24) |
+| `npm run dev`     | Dev server at `http://localhost:4321`               |
+| `npm run check`   | Type-check `.astro` and `.ts` files                 |
+| `npm run build`   | `astro check`, then build the static site to `dist/` |
+| `npm run preview` | Serve `dist/` locally                               |
+
+## Layout
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+  i18n/ui.ts         every UI string, Thai and English (same keys, enforced by types)
+  i18n/utils.ts      getLang, t, localizePath, formatYearMonth
+  data/profile.ts    name, contact, education
+  layouts/Base.astro <html lang>, meta, hreflang, theme script, fonts
+  components/        Header, Footer, ThemeToggle, LangSwitch
+  views/             page bodies shared by both languages
+  pages/             Thai routes; pages/en/ mirrors them for English
+  styles/tokens.css  colours (light and dark), type scale, spacing
+  styles/global.css  base styles and layout helpers
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Each page under `src/pages/` is a thin wrapper around a view in `src/views/`, which reads the
+language from the URL. The single `404.astro` carries both languages, because GitHub Pages serves
+only the root `404.html`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Deploy
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Pushing to `main` runs `.github/workflows/deploy.yml` (the official `withastro/action` and
+`actions/deploy-pages`). In the repository, **Settings → Pages → Source** must be **GitHub Actions**.
