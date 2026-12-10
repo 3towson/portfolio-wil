@@ -1,0 +1,82 @@
+/*
+ * Design tokens. Every colour on the site comes from here.
+ *
+ * Theme mechanics:
+ * - With no saved choice, `color-scheme: light dark` follows the OS setting
+ *   (and keeps following it live).
+ * - A saved choice sets `data-theme` on <html> from an inline script in
+ *   <head> before first paint, which pins `color-scheme`.
+ * - Each colour is declared once with `light-dark()`, so both themes are
+ *   always defined together.
+ *
+ * Contrast (WCAG 2.x), checked for both themes:
+ *   text, text-muted, primary on bg and surface  ≥ 4.5:1
+ *   accent on bg and surface, control-border on bg ≥ 3:1 (non-text only)
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour: background, text, one primary, one accent. */
+  --color-bg: light-dark(#f7f8f6, #121714);
+  --color-surface: light-dark(#f0f2ef, #1b221e);
+  --color-text: light-dark(#18201c, #e3e8e5);
+  --color-text-muted: light-dark(#4c5852, #a3afa8);
+  --color-primary: light-dark(#0b6a49, #74cda5); /* links, current page */
+  --color-accent: light-dark(#0f9f6e, #2fb582); /* marks and focus ring; not for text */
+  --color-rule: light-dark(#d6dcd8, #2a332e); /* hairlines between sections */
+  --color-control-border: light-dark(#7a8780, #6f7c75);
+
+  /* Type: one family with Thai and Latin glyphs. */
+  --font-sans: 'IBM Plex Sans Thai', 'Leelawadee UI', Thonburi, 'Noto Sans Thai', system-ui,
+    sans-serif;
+  --weight-regular: 400;
+  --weight-bold: 600;
+
+  /* Four sizes only; nothing below 14px. */
+  --text-sm: 0.875rem; /* 14px: meta, captions */
+  --text-base: 1.0625rem; /* 17px: body */
+  --text-lg: 1.375rem; /* 22px: lead, section headings */
+  --text-xl: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem); /* 28–40px: page title */
+
+  /* Thai needs room for above-base vowels and tone marks. */
+  --leading-body: 1.65;
+  --leading-heading: 1.3;
+  --measure: 66ch;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --content-max: 75rem; /* 1200px */
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --tap: 2.75rem; /* 44px minimum target */
+  --rule: 1px solid var(--color-rule);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Browsers without light-dark() (before 2024) get the light palette. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --color-bg: #f7f8f6;
+    --color-surface: #f0f2ef;
+    --color-text: #18201c;
+    --color-text-muted: #4c5852;
+    --color-primary: #0b6a49;
+    --color-accent: #0f9f6e;
+    --color-rule: #d6dcd8;
+    --color-control-border: #7a8780;
+  }
+}
