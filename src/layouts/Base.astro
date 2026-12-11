@@ -57,6 +57,55 @@ const alternates =
         } catch (e) {}
       })();
     </script>
+    {/*
+      Reveal on scroll. Runs in <head> so `pagereveal` is caught: after a
+      page-to-page view transition, what is already on screen shows at once
+      (the transition is the animation); only content further down rises in.
+    */}
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        if (!('IntersectionObserver' in window)) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        root.setAttribute('data-motion', '');
+
+        var STEP = 70;
+        var MAX_STEPS = 6;
+
+        function showOnScreen() {
+          var items = document.querySelectorAll('[data-reveal]');
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].getBoundingClientRect().top < window.innerHeight) items[i].classList.add('is-in');
+          }
+        }
+
+        function start() {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              var step = 0;
+              for (var i = 0; i < entries.length; i++) {
+                var entry = entries[i];
+                if (!entry.isIntersecting) continue;
+                var el = entry.target;
+                el.style.setProperty('--reveal-delay', Math.min(step++, MAX_STEPS) * STEP + 'ms');
+                el.classList.add('is-in');
+                observer.unobserve(el);
+              }
+            },
+            { rootMargin: '0px 0px -8% 0px' },
+          );
+          var items = document.querySelectorAll('[data-reveal]:not(.is-in)');
+          for (var i = 0; i < items.length; i++) observer.observe(items[i]);
+        }
+
+        window.addEventListener('pagereveal', function (event) {
+          if (event.viewTransition) showOnScreen();
+        });
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+        else start();
+      })();
+    </script>
     <meta name="color-scheme" content="light dark" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

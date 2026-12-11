@@ -189,6 +189,95 @@ button {
   transform: none;
 }
 
+/* ---------- Motion ---------- */
+
+/*
+ * Page-to-page: the browser cross-fades between pages, and elements that share
+ * a view-transition-name on both pages (header, project titles) move instead.
+ * Browsers without cross-document view transitions just load the page.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/*
+ * Names are set only outside a theme switch: the theme toggle reveals the whole
+ * page at once, and a named element would fade on its own instead.
+ */
+:root:not([data-theme-switching]) .site-header {
+  view-transition-name: site-header;
+}
+
+:root:not([data-theme-switching]) .vt-title {
+  view-transition-name: var(--vt-name);
+  view-transition-class: project-title;
+}
+
+/* Hug the text, so the morph scales the words rather than a full-width box. */
+.vt-title {
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* Theme switch: no cross-fade; ThemeToggle grows the new page in as a circle. */
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(.project-title) {
+  animation-duration: var(--duration-page);
+  animation-timing-function: var(--ease-out);
+}
+
+/*
+ * Reveal: `data-motion` is set on <html> by an inline script only when
+ * IntersectionObserver exists and reduced motion is off, so without it nothing
+ * is ever hidden. The script adds `.is-in` as each element enters the viewport.
+ */
+[data-motion] [data-reveal] {
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-motion] [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+/* Small arrows that lean toward where the link goes. */
+.nudge {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+a:hover .nudge-right,
+a:focus-visible .nudge-right {
+  transform: translateX(0.2em);
+}
+
+a:hover .nudge-left,
+a:focus-visible .nudge-left {
+  transform: translateX(-0.2em);
+}
+
+a:hover .nudge-out,
+a:focus-visible .nudge-out {
+  transform: translate(0.15em, -0.15em);
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -15,26 +15,26 @@ const lang = getLang(Astro.url);
 
 <Base title={p.title[lang]} description={p.summary[lang]}>
   <article class="container page">
-    <p class="back">
+    <p class="back" data-reveal>
       <a href={localizePath('/projects/', lang)}>
-        <span aria-hidden="true">← </span>{t(lang, 'projects.back')}
+        <span class="arrow nudge nudge-left" aria-hidden="true">←</span>{t(lang, 'projects.back')}
       </a>
     </p>
 
     <header class="page-head">
       <div class="title">
-        <h1>{p.title[lang]}</h1>
-        <ProjectMeta project={p} part="meta" />
+        <h1 class="vt-title" style={`--vt-name: project-${p.slug}`}>{p.title[lang]}</h1>
+        <div data-reveal><ProjectMeta project={p} part="meta" /></div>
       </div>
-      <p class="lead">{p.summary[lang]}</p>
-      <ProjectMeta project={p} part="tech" />
-      <ProjectMeta project={p} part="links" />
+      <p class="lead" data-reveal>{p.summary[lang]}</p>
+      <div data-reveal><ProjectMeta project={p} part="tech" /></div>
+      <div data-reveal><ProjectMeta project={p} part="links" /></div>
     </header>
 
     <div class="body">
       {
         p.body.map((section) => (
-          <section>
+          <section data-reveal>
             <h2>{section.heading[lang]}</h2>
             {section.paragraphs?.[lang].map((text) => (
               <p>{text}</p>
@@ -73,6 +73,10 @@ const lang = getLang(Astro.url);
     display: inline-flex;
     align-items: center;
     min-height: var(--tap);
+  }
+
+  .arrow {
+    margin-inline-end: 0.3em;
   }
 
   .title {

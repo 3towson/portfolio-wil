@@ -57,6 +57,12 @@
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --tap: 2.75rem; /* 44px minimum target */
   --rule: 1px solid var(--color-rule);
+
+  /* Motion: short and soft. Everything that moves stops under prefers-reduced-motion. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms; /* hover nudges */
+  --duration-page: 380ms; /* page-to-page title morph */
+  --duration-reveal: 640ms; /* content rising into view */
 }
 
 :root[data-theme='light'] {

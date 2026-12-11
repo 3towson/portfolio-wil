@@ -43,16 +43,54 @@ const isDark = t(lang, 'theme.isDark');
     }
   }
 
+  function applyTheme(next: Theme) {
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage can be blocked (private mode, policies). The toggle still works for this page.
+    }
+    syncLabels();
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /** The new theme spreads out from the button as a growing circle. */
+  function revealFrom(button: HTMLElement, next: Theme) {
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    // Far enough to reach the furthest corner of the viewport.
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    // Turns off the default cross-fade and the per-element names (global.css).
+    root.setAttribute('data-theme-switching', '');
+    const transition = document.startViewTransition(() => applyTheme(next));
+    transition.ready
+      .then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          {
+            duration: 480,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          },
+        );
+      })
+      .catch(() => {
+        // The transition was skipped; the theme is already applied.
+      });
+    transition.finished.finally(() => root.removeAttribute('data-theme-switching'));
+  }
+
   for (const button of buttons) {
     button.addEventListener('click', () => {
       const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem('theme', next);
-      } catch {
-        // Storage can be blocked (private mode, policies). The toggle still works for this page.
+      if (typeof document.startViewTransition !== 'function' || reducedMotion.matches) {
+        applyTheme(next);
+        return;
       }
-      syncLabels();
+      revealFrom(button, next);
     });
   }
 

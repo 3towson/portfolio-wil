@@ -10,11 +10,11 @@ const lang = getLang(Astro.url);
 <Base title={t(lang, 'about.title')} description={t(lang, 'about.description')}>
   <div class="container page">
     <div class="page-head">
-      <h1>{t(lang, 'about.title')}</h1>
-      <p class="lead">{t(lang, 'about.lead')}</p>
+      <h1 data-reveal>{t(lang, 'about.title')}</h1>
+      <p class="lead" data-reveal>{t(lang, 'about.lead')}</p>
     </div>
 
-    <dl class="facts">
+    <dl class="facts" data-reveal>
       <dt>{t(lang, 'about.education')}</dt>
       <dd><Education /></dd>
 
@@ -22,7 +22,7 @@ const lang = getLang(Astro.url);
       <dd>{t(lang, 'about.languagesValue')}</dd>
     </dl>
 
-    <section class="skills" aria-labelledby="skills-title">
+    <section class="skills" aria-labelledby="skills-title" data-reveal>
       <h2 id="skills-title">{t(lang, 'about.skills')}</h2>
       <dl class="facts">
         {

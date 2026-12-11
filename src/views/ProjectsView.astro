@@ -10,8 +10,8 @@ const lang = getLang(Astro.url);
 <Base title={t(lang, 'projects.title')} description={t(lang, 'projects.description')}>
   <div class="container page">
     <div class="page-head">
-      <h1>{t(lang, 'projects.title')}</h1>
-      <p class="lead">{t(lang, 'projects.lead')}</p>
+      <h1 data-reveal>{t(lang, 'projects.title')}</h1>
+      <p class="lead" data-reveal>{t(lang, 'projects.lead')}</p>
     </div>
 
     <ol class="projects" role="list">
@@ -19,10 +19,10 @@ const lang = getLang(Astro.url);
         projects.map((p) => {
           const href = localizePath(`/projects/${p.slug}/`, lang);
           return (
-            <li class="project" id={p.slug}>
+            <li class="project" id={p.slug} data-reveal>
               <article aria-labelledby={`${p.slug}-title`}>
                 <header class="project-head">
-                  <h2 id={`${p.slug}-title`}>
+                  <h2 id={`${p.slug}-title`} class="vt-title" style={`--vt-name: project-${p.slug}`}>
                     <a href={href}>{p.title[lang]}</a>
                   </h2>
                   <ProjectMeta project={p} part="meta" />
@@ -43,7 +43,7 @@ const lang = getLang(Astro.url);
                     <a href={href} class="more">
                       {t(lang, 'projects.readMore')}
                       <span class="visually-hidden">: {p.title[lang]}</span>
-                      <span aria-hidden="true"> →</span>
+                      <span class="arrow nudge nudge-right" aria-hidden="true">→</span>
                     </a>
                   </li>
                 </ul>
@@ -113,5 +113,9 @@ const lang = getLang(Astro.url);
     align-items: center;
     min-height: var(--tap);
     font-weight: var(--weight-bold);
+  }
+
+  .arrow {
+    margin-inline-start: 0.3em;
   }
 </style>

@@ -58,7 +58,7 @@ const lang = getLang(Astro.url);
         <li>
           <a href={link.url} rel="noopener" target="_blank">
             {t(lang, `projects.link.${link.kind}`)}
-            <span aria-hidden="true"> ↗</span>
+            <span class="arrow nudge nudge-out" aria-hidden="true">↗</span>
           </a>
         </li>
       ))}
@@ -105,5 +105,9 @@ const lang = getLang(Astro.url);
     display: inline-flex;
     align-items: center;
     min-height: var(--tap);
+  }
+
+  .arrow {
+    margin-inline-start: 0.2em;
   }
 </style>

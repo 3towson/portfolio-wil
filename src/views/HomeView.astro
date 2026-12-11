@@ -10,33 +10,132 @@ const { internship } = profile;
 ---
 
 <Base description={t(lang, 'home.description')}>
-  <div class="container page">
-    <div class="page-head">
-      <hgroup>
-        <h1><PersonName /></h1>
-        {/* The romanised name matches the resume, email and GitHub. */}
-        {lang === 'th' && <p class="muted" lang="en">{profile.name.en}</p>}
-      </hgroup>
-      <p class="lead">{t(lang, 'home.lead')}</p>
+  <div class="home">
+    {/* Decoration only: a faint dot grid and a slow green glow behind the heading. */}
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-glow" data-hero-glow></div>
     </div>
 
-    <dl class="facts">
-      <dt>{t(lang, 'home.facts.study')}</dt>
-      <dd><Education /></dd>
+    <div class="container page">
+      <div class="page-head">
+        <hgroup data-reveal>
+          <h1><PersonName /></h1>
+          {/* The romanised name matches the resume, email and GitHub. */}
+          {lang === 'th' && <p class="muted" lang="en">{profile.name.en}</p>}
+        </hgroup>
+        <p class="lead" data-reveal>{t(lang, 'home.lead')}</p>
+      </div>
 
-      <dt>{t(lang, 'home.facts.lookingFor')}</dt>
-      <dd>
-        {t(lang, 'home.facts.internship')} ·
-        <span class="nw">{formatYearMonth(internship.start, lang)} – {formatYearMonth(internship.end, lang)}</span>
-      </dd>
+      <dl class="facts" data-reveal>
+        <dt>{t(lang, 'home.facts.study')}</dt>
+        <dd><Education /></dd>
 
-      <dt>{t(lang, 'home.facts.areas')}</dt>
-      <dd>{t(lang, 'home.facts.areasValue')}</dd>
-    </dl>
+        <dt>{t(lang, 'home.facts.lookingFor')}</dt>
+        <dd>
+          {t(lang, 'home.facts.internship')} ·
+          <span class="nw">{formatYearMonth(internship.start, lang)} – {formatYearMonth(internship.end, lang)}</span>
+        </dd>
+
+        <dt>{t(lang, 'home.facts.areas')}</dt>
+        <dd>{t(lang, 'home.facts.areasValue')}</dd>
+      </dl>
+    </div>
   </div>
 </Base>
 
+<script>
+  // The glow drifts a little toward the pointer, on mouse and trackpad only.
+  const glow = document.querySelector<HTMLElement>('[data-hero-glow]');
+  const canFollow =
+    window.matchMedia('(pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (glow && canFollow) {
+    let frame = 0;
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          // -1…1 across the window, then at most 6% of the glow's size.
+          const x = (event.clientX / window.innerWidth) * 2 - 1;
+          const y = (event.clientY / window.innerHeight) * 2 - 1;
+          glow.style.setProperty('--follow-x', `${(x * 6).toFixed(2)}%`);
+          glow.style.setProperty('--follow-y', `${(y * 6).toFixed(2)}%`);
+        });
+      },
+      { passive: true },
+    );
+  }
+</script>
+
 <style>
+  .home {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0 0 auto;
+    height: min(42rem, 100%);
+    z-index: -1;
+    pointer-events: none;
+    /* Dot grid, fading out toward the bottom and the left (where the text is densest). */
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-text) 24%, transparent) 1px,
+      transparent 1.5px
+    );
+    background-size: 1.375rem 1.375rem;
+    mask-image: radial-gradient(ellipse 80% 75% at 78% 18%, #000 0%, transparent 72%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -12rem;
+    right: -8rem;
+    width: clamp(22rem, 55vw, 40rem);
+    aspect-ratio: 1;
+    transform: translate(var(--follow-x, 0%), var(--follow-y, 0%));
+    transition: transform 1.2s var(--ease-out);
+  }
+
+  .hero-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-accent) 32%, transparent) 0%,
+      color-mix(in srgb, var(--color-accent) 12%, transparent) 40%,
+      transparent 70%
+    );
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(-6%, 5%) scale(1.06);
+    }
+    100% {
+      transform: translate(4%, -3%) scale(0.97);
+    }
+  }
+
+  /* No drift for people who asked for less motion (the global rule only shortens it). */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-glow::before {
+      animation: none;
+    }
+  }
+
   hgroup {
     display: grid;
     gap: var(--space-1);
