@@ -65,12 +65,14 @@ export const projects: Project[] = [
         'วางข้อความออเดอร์จากแชททั้งก้อน แล้วดึงเบอร์โทรด้วย Google Gemini มี Regex สำรองเมื่อ AI ใช้ไม่ได้',
         'ไม่เก็บเบอร์จริงและชื่อลูกค้า มีช่องทางยื่นคัดค้าน ออกแบบให้สอดคล้อง PDPA',
         'เผยแพร่บน Google Play และเว็บ มีชุดทดสอบ 246 รายการฝั่งแอป และกว่า 160 รายการฝั่ง backend',
+        'ประเมินต้นทุนและตั้งราคาแบบตรวจที่มาได้: งาน 69 ชั่วโมง ราคาพัฒนา 58,539.60 บาท และค่าดำเนินงาน 12 เดือน 15,145.64 บาท',
       ],
       en: [
         'Three risk levels (green, amber, red) with a shipping recommendation for each',
         'Paste a whole order message from chat; phone numbers are extracted with Google Gemini, with a regex fallback when the AI is unavailable',
         'Stores no raw phone numbers or customer names, offers a public dispute channel, and is designed around Thailand’s PDPA',
         'Released on Google Play and the web, with 246 app tests and 160+ backend tests',
+        'A traceable cost estimate and quote: 69 hours of work, a 58,539.60 THB development price and 15,145.64 THB to run for 12 months',
       ],
     },
     context: { th: 'งานวิชา · ทำคนเดียว', en: 'Coursework · solo project' },
@@ -199,6 +201,79 @@ export const projects: Project[] = [
           en: [
             'One Flutter codebase serves Android, iOS, Windows and the web. The backend is Supabase: PostgreSQL computes the risk level, Edge Functions (Deno / TypeScript) handle checks and reports, a private Storage bucket keeps evidence, and pg_cron runs the retention clean-up.',
             'Built test-first across the database, security rules, risk engine, AI extraction, Edge Functions, KYC and the app screens: all 246 Flutter tests and 160+ backend tests pass, including end-to-end runs from shop sign-up to a filed report.',
+          ],
+        },
+      },
+      /* From the course's cost estimation worksheet, dated 4 October 2026. */
+      {
+        heading: { th: 'ประเมินต้นทุนและตั้งราคา', en: 'Cost estimate and pricing' },
+        paragraphs: {
+          th: [
+            'งานในรายวิชาให้ประเมินราคาแอปของตัวเองเหมือนเสนอให้ลูกค้าจริง โดยทุกตัวเลขต้องตรวจที่มาได้ (ตุลาคม 2026) ขอบเขตคือฟังก์ชันหลัก 5 ข้อ: สมัครและเข้าสู่ระบบร้านค้า ตรวจลูกค้า ตรวจหลายออเดอร์พร้อมกัน รายงานลูกค้า และปกป้องข้อมูลส่วนตัว แต่ละข้อมีเกณฑ์ตรวจรับที่ทดสอบได้ เช่น ร้านเดิมรายงานเบอร์เดิมซ้ำภายใน 7 วันต้องถูกปฏิเสธ และการแยกเบอร์ต้องยังใช้ได้เมื่อ Gemini ล่ม',
+            'ประมาณแบบล่างขึ้นบน (bottom-up) แตกงานเป็น 8 งานตามบทบาท ตั้งแต่วิเคราะห์ความต้องการ ฐานข้อมูล back-end หน้าจอ การทดสอบ จนถึงส่งมอบ รวม 69 ชั่วโมง คิดค่าแรง 600 บาทต่อชั่วโมงตามที่อาจารย์กำหนด ชั่วโมงส่วนใหญ่อ้างอิงจากประวัติ commit ใน Git ส่วนค่าบริการอ้างอิงหน้าราคาของ Supabase, Google Gemini และ Cloudflare ที่อัตรา 34 บาทต่อดอลลาร์',
+          ],
+          en: [
+            'A course assignment: price my own app as if quoting a real client, with every figure traceable (October 2026). The scope was five core functions: shop sign-up and sign-in, checking a customer, checking many orders at once, reporting a customer, and protecting personal data. Each had a testable acceptance criterion, such as rejecting a repeat report of the same number by the same shop within 7 days, and number extraction still working when Gemini is down.',
+            'The main estimate was bottom-up: 8 tasks by role, from requirements, database and back end to screens, testing and handover, 69 hours in all at the 600 THB an hour set by the course. Most hours come from the Git commit history; service prices come from the Supabase, Google Gemini and Cloudflare pricing pages at 34 THB to the US dollar.',
+          ],
+        },
+        rows: [
+          {
+            label: { th: 'ค่าแรง', en: 'Labour' },
+            value: { th: '69 ชม. × 600 บาท = 41,400.00 บาท', en: '69 hours × 600 THB = 41,400.00 THB' },
+          },
+          {
+            label: { th: 'ค่าใช้จ่ายเริ่มต้นอื่น', en: 'Other start-up costs' },
+            value: {
+              th: 'Supabase Pro สำหรับ staging 1 เดือน และเครดิต Gemini สำหรับทดสอบ = 1,020.00 บาท',
+              en: 'One month of Supabase Pro for staging and Gemini credit for testing = 1,020.00 THB',
+            },
+          },
+          {
+            label: { th: 'เงินสำรองความเสี่ยง 15%', en: 'Contingency, 15%' },
+            value: {
+              th: '6,363.00 บาท สูงกว่าตัวอย่างในวิชา (10%) เพราะแอปยังไม่เสร็จเต็มที่ พึ่งบริการภายนอกที่ปิดรุ่นได้ และค่าบริการคิดเป็นดอลลาร์',
+              en: '6,363.00 THB, above the course example of 10%, because the app was not finished, depends on outside services that can retire models, and is billed in US dollars',
+            },
+          },
+          {
+            label: { th: 'กำไร 20% จากต้นทุน', en: 'Markup, 20% on cost' },
+            value: { th: '9,756.60 บาท หรือ 16.67% ของราคาขาย', en: '9,756.60 THB, or 16.67% of the price' },
+          },
+          {
+            label: { th: 'ราคาพัฒนาก่อนภาษี', en: 'Development price before tax' },
+            value: {
+              th: '58,539.60 บาท แบ่งจ่าย 3 งวด 30% / 40% / 30% ตามการส่งมอบ',
+              en: '58,539.60 THB, paid in three stages of 30%, 40% and 30% as the work is delivered',
+            },
+          },
+          {
+            label: { th: 'ค่าดำเนินงาน 12 เดือน', en: 'Running costs, 12 months' },
+            value: {
+              th: '15,145.64 บาท ลูกค้าจ่ายตรง: Supabase Pro 10,200.00, Gemini ประมาณ 30,000 ครั้งต่อเดือน 4,590.00 และโดเมน 355.64',
+              en: '15,145.64 THB, paid by the client directly: Supabase Pro 10,200.00, Gemini at about 30,000 calls a month 4,590.00, and a domain 355.64',
+            },
+          },
+          {
+            label: { th: 'งบรวมปีแรก', en: 'First-year budget' },
+            value: { th: '73,685.24 บาท ก่อนภาษี', en: '73,685.24 THB before tax' },
+          },
+        ],
+      },
+      {
+        heading: { th: 'ตรวจทานตัวเลข', en: 'Checking the estimate' },
+        bullets: {
+          th: [
+            'ตรวจด้วยวิธีที่สองแบบพาราเมตริก นับหน้าจอและส่วนประกอบ 10 หน่วย กับการเชื่อม Gemini 1 จุด ได้ 30.25 ชม. หรือ 18,150 บาท เทียบกับงานหน้าจอและ AI ในวิธีแรก (29 ชม. หรือ 17,400 บาท) ต่างกัน 4.31%',
+            'วิธีพาราเมตริกไม่นับงานฐานข้อมูล การ hash เบอร์ Edge Functions การทดสอบ และการส่งมอบอีก 40 ชม. จึงเสนอราคาจากวิธีล่างขึ้นบน',
+            'ราคานี้ไม่รวมงานนอกขอบเขต เช่น การขึ้น Google Play ระบบคัดค้านรายงาน และหน้าแอดมิน ซึ่งภายหลังได้ทำเพิ่มในแอปแล้ว',
+            'ถ้าลูกค้าขอเพิ่มงาน คิดชั่วโมง × 600 บาท บวกเงินสำรอง 15% และกำไร 20% แล้วแจ้งกำหนดส่งใหม่ก่อนเริ่มงาน',
+          ],
+          en: [
+            'A second, parametric estimate counted 10 screen units and 1 Gemini integration: 30.25 hours, or 18,150 THB. Against the screen and AI tasks of the first estimate (29 hours, 17,400 THB) that is 4.31% apart.',
+            'The parametric table leaves out the other 40 hours (database, number hashing, Edge Functions, testing and handover), so the quote uses the bottom-up figure.',
+            'Out of scope: publishing on Google Play, the dispute system and the admin pages, all of which were added to the app later.',
+            'Extra work is priced at hours × 600 THB plus 15% contingency and 20% markup, with a new delivery date agreed before it starts.',
           ],
         },
       },
