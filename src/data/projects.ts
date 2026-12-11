@@ -202,11 +202,11 @@ export const projects: Project[] = [
         '5 quality control points covering every work center, each with a failure procedure',
       ],
     },
-    context: { th: 'Term project · งานกลุ่ม 3 คน', en: 'Term project · team of 3' },
+    context: { th: 'Term project · งานกลุ่ม 4 คน', en: 'Term project · team of 4' },
     year: 2026,
     status: 'done',
     tech: ['Odoo 18', 'Inventory', 'Manufacturing (MRP)', 'Purchase', 'Quality'],
-    links: [],
+    links: [{ kind: 'video', url: 'https://www.youtube.com/watch?v=NyZEGsHiJh0' }],
     body: [
       {
         heading: { th: 'โจทย์', en: 'The brief' },
