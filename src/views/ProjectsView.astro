@@ -1,4 +1,5 @@
 ---
+import { projects } from '../data/projects';
 import Base from '../layouts/Base.astro';
 import { getLang, t } from '../i18n/utils';
 
@@ -11,5 +12,140 @@ const lang = getLang(Astro.url);
       <h1>{t(lang, 'projects.title')}</h1>
       <p class="lead">{t(lang, 'projects.lead')}</p>
     </div>
+
+    <ol class="projects" role="list">
+      {
+        projects.map((p) => (
+          <li class="project" id={p.slug}>
+            <article aria-labelledby={`${p.slug}-title`}>
+              <header class="project-head">
+                <h2 id={`${p.slug}-title`}>{p.title[lang]}</h2>
+                <p class="meta muted">
+                  <span class="nw">{p.year}</span>
+                  {p.context && (
+                    <>
+                      {' · '}
+                      <span>{p.context[lang]}</span>
+                    </>
+                  )}
+                  {p.status === 'in-progress' && (
+                    <>
+                      {' '}
+                      <span class="badge">{t(lang, 'projects.inProgress')}</span>
+                    </>
+                  )}
+                </p>
+              </header>
+
+              <p class="summary">{p.summary[lang]}</p>
+
+              <ul class="highlights">
+                {p.highlights[lang].map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+
+              <p class="tech">
+                <span class="visually-hidden">{t(lang, 'projects.tech')}: </span>
+                {p.tech.map((name) => (
+                  <span class="tag">{name}</span>
+                ))}
+              </p>
+
+              {p.links.length > 0 && (
+                <ul class="links" role="list">
+                  {p.links.map((link) => (
+                    <li>
+                      <a href={link.url} rel="noopener" target="_blank">
+                        {t(lang, `projects.link.${link.kind}`)}
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </Base>
+
+<style>
+  .projects {
+    list-style: none;
+    padding: 0;
+    max-width: 52rem;
+  }
+
+  .project {
+    padding-block: var(--space-6);
+    border-bottom: var(--rule);
+  }
+
+  article {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .project-head {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .meta {
+    font-size: var(--text-sm);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+
+  .summary {
+    max-width: var(--measure);
+  }
+
+  .highlights {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--measure);
+    padding-inline-start: 1.25em;
+  }
+
+  .highlights li::marker {
+    color: var(--color-accent);
+  }
+
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tag {
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-surface);
+    border-radius: 0.375rem;
+    font-size: var(--text-sm);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    list-style: none;
+    padding: 0;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+</style>
