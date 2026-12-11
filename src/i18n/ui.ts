@@ -45,6 +45,10 @@ const th = {
   'projects.link.store': 'Google Play',
   'projects.link.video': 'วิดีโอ',
   'projects.link.code': 'ซอร์สโค้ด',
+  'projects.readMore': 'อ่านรายละเอียด',
+  'projects.back': 'ผลงานทั้งหมด',
+  'projects.updated': 'อัปเดตล่าสุด',
+  'projects.links': 'ลิงก์',
 
   'about.title': 'เกี่ยวกับ',
   'about.description': 'การศึกษา ทักษะ และภาษาของภานุวัฒน์ ธรรมรักษา',
@@ -97,6 +101,10 @@ const en: Record<UIKey, string> = {
   'projects.link.store': 'Google Play',
   'projects.link.video': 'Video',
   'projects.link.code': 'Source code',
+  'projects.readMore': 'Read the details',
+  'projects.back': 'All projects',
+  'projects.updated': 'Last updated',
+  'projects.links': 'Links',
 
   'about.title': 'About',
   'about.description': 'Education, skills and languages of Phanuwat Thammaruksa.',

@@ -1,0 +1,113 @@
+---
+/* One project's page: summary, links, then the long write-up. */
+import ProjectMeta from '../components/ProjectMeta.astro';
+import type { Project } from '../data/projects';
+import Base from '../layouts/Base.astro';
+import { getLang, localizePath, t } from '../i18n/utils';
+
+interface Props {
+  project: Project;
+}
+
+const { project: p } = Astro.props;
+const lang = getLang(Astro.url);
+---
+
+<Base title={p.title[lang]} description={p.summary[lang]}>
+  <article class="container page">
+    <p class="back">
+      <a href={localizePath('/projects/', lang)}>
+        <span aria-hidden="true">← </span>{t(lang, 'projects.back')}
+      </a>
+    </p>
+
+    <header class="page-head">
+      <div class="title">
+        <h1>{p.title[lang]}</h1>
+        <ProjectMeta project={p} part="meta" />
+      </div>
+      <p class="lead">{p.summary[lang]}</p>
+      <ProjectMeta project={p} part="tech" />
+      <ProjectMeta project={p} part="links" />
+    </header>
+
+    <div class="body">
+      {
+        p.body.map((section) => (
+          <section>
+            <h2>{section.heading[lang]}</h2>
+            {section.paragraphs?.[lang].map((text) => (
+              <p>{text}</p>
+            ))}
+            {section.rows && (
+              <dl class="facts">
+                {section.rows.map((row) => (
+                  <>
+                    <dt>{row.label[lang]}</dt>
+                    <dd>{row.value[lang]}</dd>
+                  </>
+                ))}
+              </dl>
+            )}
+            {section.bullets && (
+              <ul class="bullets">
+                {section.bullets[lang].map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </article>
+</Base>
+
+<style>
+  .back {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .back a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+
+  .title {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-7);
+    max-width: 52rem;
+    padding-top: var(--space-7);
+  }
+
+  section {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  section > p,
+  .bullets {
+    max-width: var(--measure);
+  }
+
+  .bullets {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: 1.25em;
+  }
+
+  .bullets li::marker {
+    color: var(--color-accent);
+  }
+
+  .facts {
+    border-top: var(--rule);
+  }
+</style>
