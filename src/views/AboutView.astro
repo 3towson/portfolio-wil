@@ -1,5 +1,6 @@
 ---
 import Education from '../components/Education.astro';
+import { skills } from '../data/skills';
 import Base from '../layouts/Base.astro';
 import { getLang, t } from '../i18n/utils';
 
@@ -20,11 +21,33 @@ const lang = getLang(Astro.url);
       <dt>{t(lang, 'about.languages')}</dt>
       <dd>{t(lang, 'about.languagesValue')}</dd>
     </dl>
+
+    <section class="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">{t(lang, 'about.skills')}</h2>
+      <dl class="facts">
+        {
+          skills.map((group) => (
+            <>
+              <dt>{group.label[lang]}</dt>
+              <dd lang="en">{group.items}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
   </div>
 </Base>
 
 <style>
   .facts {
     margin-top: var(--space-6);
+  }
+
+  .skills {
+    margin-top: var(--space-7);
+  }
+
+  .skills .facts {
+    margin-top: var(--space-4);
   }
 </style>

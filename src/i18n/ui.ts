@@ -60,6 +60,7 @@ const th = {
   'education.gpax': 'GPAX',
   'education.majorGpa': 'เกรดเฉลี่ยวิชาเอก',
 
+  'about.skills': 'ทักษะ',
   'about.languages': 'ภาษา',
   'about.languagesValue': 'ไทย (ภาษาแม่), อังกฤษ (ระดับกลาง)',
 
@@ -116,6 +117,7 @@ const en: Record<UIKey, string> = {
   'education.gpax': 'GPAX',
   'education.majorGpa': 'Major GPA',
 
+  'about.skills': 'Technical skills',
   'about.languages': 'Languages',
   'about.languagesValue': 'Thai (native), English (intermediate)',
 
