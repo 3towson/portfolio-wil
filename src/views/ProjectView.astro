@@ -1,5 +1,6 @@
 ---
-/* One project's page: summary, links, then the long write-up. */
+/* One project's page: summary, links, screenshots, then the long write-up. */
+import { Image } from 'astro:assets';
 import ProjectMeta from '../components/ProjectMeta.astro';
 import type { Project } from '../data/projects';
 import Base from '../layouts/Base.astro';
@@ -32,6 +33,20 @@ const lang = getLang(Astro.url);
     </header>
 
     <div class="body">
+      {
+        p.images?.map((image, i) => (
+          <figure class="shot" data-reveal>
+            <Image
+              src={image.src}
+              alt={image.alt[lang]}
+              widths={[640, 960, 1280, 1664]}
+              sizes="(min-width: 58rem) 52rem, 92vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+            {image.caption && <figcaption class="muted">{image.caption[lang]}</figcaption>}
+          </figure>
+        ))
+      }
       {
         p.body.map((section) => (
           <section data-reveal>
@@ -94,6 +109,24 @@ const lang = getLang(Astro.url);
   section {
     display: grid;
     gap: var(--space-4);
+  }
+
+  .shot {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--rule);
+    border-radius: 0.5rem;
+  }
+
+  figcaption {
+    font-size: var(--text-sm);
   }
 
   section > p,

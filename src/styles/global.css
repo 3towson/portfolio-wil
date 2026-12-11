@@ -271,6 +271,11 @@ a:focus-visible .nudge-out {
   transform: translate(0.15em, -0.15em);
 }
 
+a:hover .nudge-down,
+a:focus-visible .nudge-down {
+  transform: translateY(0.15em);
+}
+
 @media print {
   [data-reveal] {
     opacity: 1 !important;

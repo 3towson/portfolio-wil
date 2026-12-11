@@ -1,6 +1,7 @@
 ---
 import Education from '../components/Education.astro';
 import PersonName from '../components/PersonName.astro';
+import ResumeLink from '../components/ResumeLink.astro';
 import { profile } from '../data/profile';
 import Base from '../layouts/Base.astro';
 import { formatYearMonth, getLang, t } from '../i18n/utils';
@@ -24,6 +25,7 @@ const { internship } = profile;
           {lang === 'th' && <p class="muted" lang="en">{profile.name.en}</p>}
         </hgroup>
         <p class="lead" data-reveal>{t(lang, 'home.lead')}</p>
+        <ResumeLink />
       </div>
 
       <dl class="facts" data-reveal>

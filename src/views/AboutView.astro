@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Education from '../components/Education.astro';
+import ResumeLink from '../components/ResumeLink.astro';
 import { skills } from '../data/skills';
 import { training } from '../data/training';
 import Base from '../layouts/Base.astro';
@@ -14,6 +15,7 @@ const lang = getLang(Astro.url);
     <div class="page-head">
       <h1 data-reveal>{t(lang, 'about.title')}</h1>
       <p class="lead" data-reveal>{t(lang, 'about.lead')}</p>
+      <ResumeLink />
     </div>
 
     <dl class="facts" data-reveal>

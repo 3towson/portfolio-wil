@@ -38,7 +38,7 @@ const th = {
 
   'projects.title': 'ผลงาน',
   'projects.description': 'รวมผลงานด้านระบบธุรกิจ ข้อมูล และแอปพลิเคชันของภานุวัฒน์ ธรรมรักษา',
-  'projects.lead': 'งานด้านระบบธุรกิจ ข้อมูล และแอปพลิเคชัน ทั้งโปรเจกต์ส่วนตัวและงานในรายวิชา',
+  'projects.lead': 'งานด้านระบบธุรกิจ ข้อมูล และแอปพลิเคชัน จากรายวิชาที่เรียน',
   'projects.inProgress': 'กำลังพัฒนา',
   'projects.tech': 'เครื่องมือที่ใช้',
   'projects.link.demo': 'ทดลองใช้',
@@ -49,6 +49,7 @@ const th = {
   'projects.back': 'ผลงานทั้งหมด',
   'projects.updated': 'อัปเดตล่าสุด',
   'projects.links': 'ลิงก์',
+  'projects.role': 'บทบาท',
 
   'about.title': 'เกี่ยวกับ',
   'about.description': 'การศึกษา ทักษะ การอบรม และภาษาของภานุวัฒน์ ธรรมรักษา',
@@ -65,6 +66,7 @@ const th = {
   'about.languagesValue': 'ไทย (ภาษาแม่), อังกฤษ (ระดับกลาง)',
 
   'about.training': 'การอบรม',
+  'resume.download': 'ดาวน์โหลด Resume (PDF ภาษาอังกฤษ)',
   'training.view': 'ดูเกียรติบัตร',
   'training.code': 'รหัสเกียรติบัตร',
 
@@ -99,7 +101,7 @@ const en: Record<UIKey, string> = {
 
   'projects.title': 'Projects',
   'projects.description': 'Business systems, data and application projects by Phanuwat Thammaruksa.',
-  'projects.lead': 'Business systems, data and application work, from personal projects and coursework.',
+  'projects.lead': 'Business systems, data and application work from my coursework.',
   'projects.inProgress': 'In progress',
   'projects.tech': 'Built with',
   'projects.link.demo': 'Live demo',
@@ -110,6 +112,7 @@ const en: Record<UIKey, string> = {
   'projects.back': 'All projects',
   'projects.updated': 'Last updated',
   'projects.links': 'Links',
+  'projects.role': 'My role',
 
   'about.title': 'About',
   'about.description': 'Education, skills, training and languages of Phanuwat Thammaruksa.',
@@ -126,6 +129,7 @@ const en: Record<UIKey, string> = {
   'about.languagesValue': 'Thai (native), English (intermediate)',
 
   'about.training': 'Training',
+  'resume.download': 'Download resume (PDF)',
   'training.view': 'View certificate',
   'training.code': 'Certificate code',
 

@@ -41,6 +41,14 @@ const lang = getLang(Astro.url);
 }
 
 {
+  part === 'meta' && p.role && (
+    <p class="role">
+      <span class="muted">{t(lang, 'projects.role')}:</span> {p.role[lang]}
+    </p>
+  )
+}
+
+{
   part === 'tech' && (
     <p class="tech">
       <span class="visually-hidden">{t(lang, 'projects.tech')}: </span>
@@ -67,7 +75,8 @@ const lang = getLang(Astro.url);
 }
 
 <style>
-  .meta {
+  .meta,
+  .role {
     font-size: var(--text-sm);
   }
 

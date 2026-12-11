@@ -1,3 +1,6 @@
+import type { ImageMetadata } from 'astro';
+import codWeb from '../assets/projects/cod-risk-shield-web.webp';
+import handWeb from '../assets/projects/hand-mouse-fit-lidar-web.webp';
 import type { Lang } from '../i18n/ui';
 
 type Text = Record<Lang, string>;
@@ -16,6 +19,14 @@ export interface ProjectSection {
   rows?: { label: Text; value: Text }[];
 }
 
+/** A screenshot, saved as WebP about 1664 px wide in src/assets/projects/. */
+export interface ProjectImage {
+  src: ImageMetadata;
+  /** What the screen shows, for people who cannot see it. */
+  alt: Text;
+  caption?: Text;
+}
+
 export interface Project {
   slug: string;
   title: Text;
@@ -25,12 +36,16 @@ export interface Project {
   highlights: TextList;
   /** Where it came from: coursework, team size, personal project. Optional. */
   context?: Text;
+  /** For team work: which part was mine. One sentence. */
+  role?: Text;
   year: number;
   status: 'done' | 'in-progress';
   /** For work in progress: when the write-up was last brought up to date, as YYYY-MM. */
   updated?: string;
   tech: string[];
   links: ProjectLink[];
+  /** Screenshots for the project's own page, shown above the write-up. */
+  images?: ProjectImage[];
   /** The long write-up on the project's own page. */
   body: ProjectSection[];
 }
@@ -58,6 +73,17 @@ export const projects: Project[] = [
         'Released on Google Play and the web, with 246 app tests and 160+ backend tests',
       ],
     },
+    context: { th: 'งานวิชา · ทำคนเดียว', en: 'Coursework · solo project' },
+    images: [
+      {
+        src: codWeb,
+        alt: {
+          th: 'หน้าแรกของ COD Risk Shield บนเว็บ มีช่องวางข้อความออเดอร์ ปุ่มตรวจสอบความเสี่ยง และปุ่มรายงานลูกค้า',
+          en: 'COD Risk Shield on the web: a box to paste an order message, a button to check the risk, and a button to report a customer',
+        },
+        caption: { th: 'เวอร์ชันเว็บ จากหน้าเดโม', en: 'The web version, from the live demo' },
+      },
+    ],
     year: 2026,
     status: 'done',
     tech: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'Deno / TypeScript', 'Google Gemini'],
@@ -203,6 +229,10 @@ export const projects: Project[] = [
       ],
     },
     context: { th: 'Term project · งานกลุ่ม 4 คน', en: 'Term project · team of 4' },
+    role: {
+      th: 'ทำงานในระบบ Odoo ทั้งหมดด้วยตัวเอง ส่วนการนำเสนอช่วยกันทั้งกลุ่ม',
+      en: 'I did all of the Odoo setup myself; the whole team presented it together.',
+    },
     year: 2026,
     status: 'done',
     tech: ['Odoo 18', 'Inventory', 'Manufacturing (MRP)', 'Purchase', 'Quality'],
@@ -331,26 +361,31 @@ export const projects: Project[] = [
   },
   {
     slug: 'sales-order-system',
-    title: { th: 'ระบบขายและออกใบแจ้งหนี้', en: 'Sales order and invoicing system' },
+    /* Same name as on the resume. */
+    title: { th: 'Retail Management & POS System', en: 'Retail Management & POS System' },
     summary: {
-      th: 'เว็บแอประบบขายสำหรับร้านเฟอร์นิเจอร์และของแต่งบ้าน พนักงานล็อกอินเข้าไปจัดการข้อมูลหลัก สร้างคำสั่งซื้อ และออกใบแจ้งหนี้ได้ในระบบเดียว',
-      en: 'A sales web app for a furniture and home decor shop. Staff sign in to manage master data, take orders and issue invoices in one system.',
+      th: 'เว็บแอประบบขายหน้าร้านสำหรับร้านเฟอร์นิเจอร์และของแต่งบ้าน พนักงานล็อกอินเข้าไปจัดการข้อมูลหลัก รับคำสั่งซื้อ ออกใบแจ้งหนี้ และดูแดชบอร์ดยอดขายได้ในระบบเดียว',
+      en: 'A point-of-sale web app for a furniture and home decor shop. Staff sign in to manage master data, take orders, issue invoices and follow sales on a dashboard, all in one system.',
     },
     highlights: {
       th: [
-        'จัดการข้อมูลสินค้า ลูกค้า และพนักงาน',
-        'ตะกร้าสินค้า ยืนยันคำสั่งซื้อ และตรวจสต็อกก่อนบันทึก',
-        'ออกใบแจ้งหนี้ ค้นหา และเรียกดูย้อนหลัง',
+        'ออกแบบฐานข้อมูลเชิงสัมพันธ์ 6 ตาราง แยกคำสั่งซื้อ รายการสินค้า และใบแจ้งหนี้ออกจากกัน เชื่อมด้วย foreign key ครบทุกความสัมพันธ์',
+        'แดชบอร์ดแสดงยอดขายรวม กำไรสุทธิ และสินค้าขายดี คำนวณด้วย SQL aggregate functions, GROUP BY และ subquery',
+        'เทียบยอดขายรายพนักงานด้วยกราฟแท่ง Chart.js',
+        'ตะกร้าสินค้าที่ตรวจสต็อกก่อนบันทึก และออกใบแจ้งหนี้จากคำสั่งซื้อ',
       ],
       en: [
-        'Manage products, customers and employees',
-        'Order cart, confirmation and a stock check before saving',
-        'Issue, search and look up invoices',
+        'Designed a relational database of 6 tables that keeps orders, order items and invoices apart, with a foreign key for every relationship',
+        'A dashboard of total sales, net profit and best-selling products, built with SQL aggregate functions, GROUP BY and subqueries',
+        'Sales compared by employee in a Chart.js bar chart',
+        'An order cart that checks stock before saving, and invoices issued from orders',
       ],
     },
+    context: { th: 'งานวิชา', en: 'Coursework' },
+    role: { th: 'พัฒนาระบบทั้งหมดด้วยตัวเอง', en: 'I built the whole system myself.' },
     year: 2026,
     status: 'done',
-    tech: ['PHP', 'MySQL', 'HTML / CSS', 'Bootstrap (SB Admin 2)'],
+    tech: ['PHP', 'MySQL', 'Chart.js', 'HTML / CSS', 'Bootstrap (SB Admin 2)'],
     links: [{ kind: 'code', url: 'https://github.com/3towson/SD_Project' }],
     body: [
       {
@@ -384,13 +419,52 @@ export const projects: Project[] = [
         },
       },
       {
+        heading: { th: 'แดชบอร์ด', en: 'Dashboard' },
+        paragraphs: {
+          th: ['หน้าแรกหลังล็อกอินสรุปภาพรวมการขาย ทุกตัวเลขดึงจากฐานข้อมูลด้วย SQL โดยตรง'],
+          en: ['The first page after sign-in sums up sales. Every figure comes straight from the database with SQL.'],
+        },
+        rows: [
+          {
+            label: { th: 'ตัวเลขสรุป', en: 'Summary cards' },
+            value: {
+              th: 'ยอดขายรวม กำไรสุทธิ จำนวนคำสั่งซื้อ และจำนวนสินค้า',
+              en: 'Total revenue, net profit, number of orders and number of products',
+            },
+          },
+          {
+            label: { th: 'กำไรสุทธิ', en: 'Net profit' },
+            value: {
+              th: 'ยอดขายสุทธิของทุกคำสั่งซื้อ ลบด้วยต้นทุนสินค้า (ราคาทุน × จำนวน) คำนวณด้วย subquery สองชุด',
+              en: 'Net sales across all orders minus the cost of goods (cost price × quantity), worked out with two subqueries',
+            },
+          },
+          {
+            label: { th: 'พนักงานขายดี 5 อันดับ', en: 'Top 5 employees' },
+            value: {
+              th: 'รวมยอดใบแจ้งหนี้ตามพนักงานที่บันทึกคำสั่งซื้อ (JOIN 3 ตาราง และ GROUP BY) แล้วแสดงเป็นกราฟแท่งด้วย Chart.js',
+              en: 'Invoice totals summed by the employee who entered each order (a three-table JOIN with GROUP BY), drawn as a Chart.js bar chart',
+            },
+          },
+          {
+            label: { th: 'สินค้าขายดี 5 อันดับ', en: 'Top 5 products' },
+            value: {
+              th: 'จำนวนชิ้นและรายได้ของแต่ละสินค้าจากรายการในคำสั่งซื้อ เรียงตามจำนวนที่ขายได้',
+              en: 'Units sold and revenue for each product from the order items, ranked by units sold',
+            },
+          },
+        ],
+      },
+      {
         heading: { th: 'ฐานข้อมูล', en: 'Database' },
         paragraphs: {
           th: [
-            'MySQL 6 ตาราง: ลูกค้า พนักงาน สินค้า คำสั่งซื้อ รายการในคำสั่งซื้อ และใบแจ้งหนี้ แยกหัวคำสั่งซื้อกับรายการสินค้าออกจากกัน เพื่อให้คำสั่งซื้อหนึ่งใบมีสินค้าได้หลายรายการ',
+            'MySQL 6 ตาราง: ลูกค้า พนักงาน สินค้า คำสั่งซื้อ รายการในคำสั่งซื้อ และใบแจ้งหนี้ แยกหัวคำสั่งซื้อ รายการสินค้า และใบแจ้งหนี้ออกจากกัน เพื่อให้คำสั่งซื้อหนึ่งใบมีสินค้าได้หลายรายการ',
+            'ทุกความสัมพันธ์มี foreign key กำกับ 5 ตัว: คำสั่งซื้อผูกกับลูกค้าและพนักงาน รายการสินค้าผูกกับคำสั่งซื้อและสินค้า และใบแจ้งหนี้ผูกกับคำสั่งซื้อ',
           ],
           en: [
-            'Six MySQL tables: customers, employees, products, sales orders, order lines and invoices. Order headers and lines are separate tables, so one order can hold many products.',
+            'Six MySQL tables: customers, employees, products, sales orders, order items and invoices. Orders, their items and invoices are separate tables, so one order can hold many products.',
+            'Every relationship has a foreign key, five in all: an order points to its customer and employee, an order item to its order and product, and an invoice to its order.',
           ],
         },
       },
@@ -415,6 +489,20 @@ export const projects: Project[] = [
         'Finger circumference within 2 mm of a tape measure on average; finger width repeats within 0.3 mm',
       ],
     },
+    context: { th: 'งานวิชา', en: 'Coursework' },
+    images: [
+      {
+        src: handWeb,
+        alt: {
+          th: 'หน้าเว็บวัดมือด้วย LiDAR ของ iPhone มีขั้นตอนอัดมือด้วยแอป Stray Scanner และปุ่มเลือกไฟล์ .zip เพื่อวัด',
+          en: 'The web tool for measuring a hand with iPhone LiDAR: steps for recording with the Stray Scanner app, and a button to choose the .zip file to measure',
+        },
+        caption: {
+          th: 'หนึ่งในเครื่องมือวัดมือ: หน้าเว็บที่วัดจากไฟล์ LiDAR ของ iPhone จากหน้าเดโม',
+          en: 'One of the measuring tools: a web page that measures from iPhone LiDAR recordings, from the live demo',
+        },
+      },
+    ],
     year: 2026,
     status: 'in-progress',
     updated: '2026-12',
