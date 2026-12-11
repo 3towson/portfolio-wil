@@ -71,3 +71,16 @@ export function formatYearMonth(value: string, lang: Lang): string {
     timeZone: 'UTC',
   }).format(date);
 }
+
+/** `"2026-08-23"` → `23 ส.ค. 2026` / `23 Aug 2026`. */
+export function formatDate(value: string, lang: Lang): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) throw new Error(`Expected YYYY-MM-DD, got "${value}"`);
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return new Intl.DateTimeFormat(dateLocale[lang], {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}

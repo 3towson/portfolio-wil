@@ -51,7 +51,7 @@ const th = {
   'projects.links': 'ลิงก์',
 
   'about.title': 'เกี่ยวกับ',
-  'about.description': 'การศึกษา ทักษะ และภาษาของภานุวัฒน์ ธรรมรักษา',
+  'about.description': 'การศึกษา ทักษะ การอบรม และภาษาของภานุวัฒน์ ธรรมรักษา',
   'about.lead':
     'เรียนด้านการจัดการและเทคโนโลยีสารสนเทศ สนใจงานที่ต้องเข้าใจทั้งกระบวนการทางธุรกิจและระบบที่รองรับ',
   'about.education': 'การศึกษา',
@@ -63,6 +63,10 @@ const th = {
   'about.skills': 'ทักษะ',
   'about.languages': 'ภาษา',
   'about.languagesValue': 'ไทย (ภาษาแม่), อังกฤษ (ระดับกลาง)',
+
+  'about.training': 'การอบรม',
+  'training.view': 'ดูเกียรติบัตร',
+  'training.code': 'รหัสเกียรติบัตร',
 
   'notFound.title': 'ไม่พบหน้านี้',
   'notFound.body': 'ลิงก์อาจพิมพ์ผิด หรือหน้านี้ถูกย้ายไปแล้ว',
@@ -108,7 +112,7 @@ const en: Record<UIKey, string> = {
   'projects.links': 'Links',
 
   'about.title': 'About',
-  'about.description': 'Education, skills and languages of Phanuwat Thammaruksa.',
+  'about.description': 'Education, skills, training and languages of Phanuwat Thammaruksa.',
   'about.lead':
     'I study management and information technology, and I like work that needs an understanding of both the business process and the system behind it.',
   'about.education': 'Education',
@@ -120,6 +124,10 @@ const en: Record<UIKey, string> = {
   'about.skills': 'Technical skills',
   'about.languages': 'Languages',
   'about.languagesValue': 'Thai (native), English (intermediate)',
+
+  'about.training': 'Training',
+  'training.view': 'View certificate',
+  'training.code': 'Certificate code',
 
   'notFound.title': 'Page not found',
   'notFound.body': 'The link may be mistyped, or the page has moved.',

@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Education from '../components/Education.astro';
 import { skills } from '../data/skills';
+import { training } from '../data/training';
 import Base from '../layouts/Base.astro';
-import { getLang, t } from '../i18n/utils';
+import { formatDate, getLang, t } from '../i18n/utils';
 
 const lang = getLang(Astro.url);
 ---
@@ -35,6 +37,62 @@ const lang = getLang(Astro.url);
         }
       </dl>
     </section>
+
+    <section class="training" aria-labelledby="training-title">
+      <h2 id="training-title" data-reveal>{t(lang, 'about.training')}</h2>
+      <ul class="training-list" role="list">
+        {
+          training.map((item) => (
+            <li class="training-item" data-reveal>
+              {/* The text link below is the accessible one; the picture repeats it for pointer users. */}
+              <a
+                class="thumb"
+                href={item.certificate.src}
+                target="_blank"
+                rel="noopener"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <Image
+                  src={item.certificate}
+                  alt=""
+                  widths={[320, 640]}
+                  sizes="(min-width: 40rem) 15rem, 20rem"
+                />
+              </a>
+
+              <div class="training-body">
+                <h3>{item.title[lang]}</h3>
+                <p class="meta muted">
+                  <time class="nw" datetime={item.date}>
+                    {formatDate(item.date, lang)}
+                  </time>
+                  {' · '}
+                  {item.programme[lang]}
+                  <br />
+                  {item.organizer[lang]}
+                </p>
+                <p class="benefit">{item.benefit[lang]}</p>
+                <p class="cert">
+                  <a href={item.certificate.src} target="_blank" rel="noopener">
+                    {t(lang, 'training.view')}
+                    <span class="visually-hidden">: {item.title[lang]}</span>
+                    <span class="arrow nudge nudge-out" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                  {item.code && (
+                    <span class="code muted">
+                      {t(lang, 'training.code')} <span lang="en">{item.code}</span>
+                    </span>
+                  )}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </div>
 </Base>
 
@@ -43,11 +101,89 @@ const lang = getLang(Astro.url);
     margin-top: var(--space-6);
   }
 
-  .skills {
+  .skills,
+  .training {
     margin-top: var(--space-7);
   }
 
   .skills .facts {
     margin-top: var(--space-4);
+  }
+
+  .training-list {
+    max-width: 52rem;
+    margin-top: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .training-item {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+    padding-block: var(--space-5);
+    border-bottom: var(--rule);
+  }
+
+  @media (max-width: 40rem) {
+    .training-item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .thumb {
+      max-width: 20rem;
+    }
+  }
+
+  .thumb {
+    display: block;
+    overflow: hidden;
+    border: var(--rule);
+    border-radius: 0.375rem;
+    background: var(--color-surface);
+  }
+
+  .thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform var(--duration-page) var(--ease-out);
+  }
+
+  .thumb:hover img {
+    transform: scale(1.03);
+  }
+
+  .training-body {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .meta,
+  .code {
+    font-size: var(--text-sm);
+  }
+
+  .benefit {
+    max-width: var(--measure);
+  }
+
+  .cert {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-5);
+  }
+
+  .cert a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+
+  .arrow {
+    margin-inline-start: 0.2em;
   }
 </style>
